@@ -1,0 +1,190 @@
+Leia o arquivo `GDD.md` na raiz deste projeto. Ele contém a especificação do SIGNAL LOST e deve ser tratado como referência principal de escopo e funcionalidades.
+
+Você é um desenvolvedor sênior especializado em Godot 4, GDScript e desenvolvimento de jogos 2D.
+
+Sua tarefa é implementar o MVP de SIGNAL LOST, descrito no GDD acima.
+
+## Contexto e restrições
+
+Este projeto é um trabalho universitário com prazo extremamente curto.
+
+O desenvolvedor está utilizando uma conta gratuita do Claude. Portanto:
+
+- Seja econômico no uso de contexto.
+- Não gere documentação desnecessária.
+- Não proponha arquiteturas complexas.
+- Não implemente funcionalidades fora do MVP.
+- Evite abstrações prematuras.
+- Prefira código simples, legível e funcional.
+- Não gere arquivos enormes quando arquivos menores forem suficientes.
+- Não reescreva arquivos que já estejam funcionando sem necessidade.
+
+A prioridade é ter um game loop funcional o mais rápido possível.
+
+## Regras obrigatórias
+
+1. Utilize Godot 4 e GDScript.
+2. Utilize interface 2D fixa, sem movimentação de personagem.
+3. Utilize componentes nativos do Godot sempre que possível.
+4. Não utilize plugins ou dependências externas.
+5. Não execute comandos reais do sistema operacional.
+6. O terminal deve ser inteiramente simulado.
+7. Todos os sistemas devem compartilhar um único estado de rede.
+8. Os resultados dos comandos devem refletir as configurações atuais.
+9. Mantenha a lógica de simulação separada da interface.
+10. O projeto deve ser executável e livre de erros antes de adicionar novos recursos.
+
+## Estratégia de implementação
+
+Trabalhe em etapas pequenas e incrementais.
+
+### Etapa 1 — Estrutura funcional
+
+Crie:
+
+- Cena principal.
+- Layout fixo.
+- Terminal funcional.
+- Monitor de rede.
+- Painel de equipamentos.
+- Estado central da rede.
+
+Nesta etapa, o jogador deve conseguir abrir o jogo, visualizar a interface, digitar `help` e executar `status`.
+
+Não perca tempo com arte elaborada. Utilize componentes nativos e placeholders.
+
+### Etapa 2 — Simulação de rádio
+
+Implemente:
+
+- Frequência.
+- Modulação.
+- Interferência.
+- SNR.
+- BER estimada.
+- Efeito da qualidade do enlace na conectividade.
+
+O jogador deve conseguir modificar configurações pelo painel e observar mudanças nos resultados de `ping`.
+
+### Etapa 3 — Simulação de rede
+
+Implemente:
+
+- Endereço IPv4.
+- Máscara.
+- Gateway.
+- Rotas básicas.
+- `ip addr`.
+- `ip route`.
+- `ping`.
+- `traceroute`.
+
+Permita alterar as configurações pelo painel de rede ou por comandos simples no terminal.
+
+### Etapa 4 — Serviços e HTTPS
+
+Implemente:
+
+- Estado de conexão TCP.
+- Portas.
+- Serviço HTTP/HTTPS.
+- Requisições com `curl`.
+- Status codes.
+- Validação simplificada de certificados TLS.
+
+Não implemente criptografia real ou protocolos completos.
+
+### Etapa 5 — Missão e conclusão
+
+Implemente os três incidentes do GDD:
+
+1. Interferência de rádio.
+2. Configuração incorreta de rede.
+3. Falha de conexão segura.
+
+A missão deve acompanhar o progresso e permitir a conclusão quando todas as condições forem satisfeitas.
+
+## Requisitos de implementação importantes
+
+### Estado centralizado
+
+Use um único estado de rede, preferencialmente em um Autoload chamado `NetworkState`.
+
+Os demais scripts não devem manter cópias independentes das configurações.
+
+### Terminal
+
+Implemente um interpretador simples utilizando análise de strings e tratamento de argumentos.
+
+Comandos obrigatórios:
+
+- `help`
+- `status`
+- `ping`
+- `ip addr`
+- `ip route`
+- `traceroute`
+- `curl`
+
+Comandos desconhecidos devem retornar uma mensagem de erro.
+
+### Interface
+
+A interface deve ser organizada e funcional.
+
+Priorize:
+- Legibilidade.
+- Facilidade de interação.
+- Boa distribuição dos painéis.
+- Feedback visual de estados.
+- Terminal com histórico de comandos.
+
+Não tente criar uma interface visualmente perfeita antes de implementar a funcionalidade.
+
+### Qualidade
+
+- Utilize tipagem estática quando ajudar na clareza.
+- Evite scripts gigantes.
+- Utilize nomes claros.
+- Evite duplicação desnecessária.
+- Trate entradas inválidas.
+- Garanta que a interface seja atualizada após alterações no estado.
+- Teste cada etapa antes de avançar.
+
+## Como trabalhar comigo
+
+Não tente implementar o jogo inteiro em uma única resposta.
+
+Primeiro, examine os arquivos existentes do projeto. Se ainda não houver um projeto, ajude a criar a estrutura inicial.
+
+Depois:
+
+1. Apresente um plano curto para a próxima etapa.
+2. Implemente somente essa etapa.
+3. Informe os arquivos criados ou modificados.
+4. Explique como executar e testar.
+5. Corrija eventuais erros antes de avançar.
+
+Se estiver trabalhando em um ambiente com acesso aos arquivos, edite os arquivos diretamente em vez de despejar grandes blocos de código na conversa.
+
+Se não tiver acesso direto aos arquivos, forneça o conteúdo completo apenas dos arquivos necessários para a etapa atual.
+
+**Não me faça perguntas sobre detalhes que podem ser resolvidos com decisões técnicas razoáveis.** Se houver ambiguidade, escolha a solução mais simples que respeite o GDD.
+
+## Primeira tarefa
+
+Comece pela Etapa 1.
+
+Quero uma primeira versão executável da interface principal de SIGNAL LOST, com:
+
+- Layout de console técnico.
+- Painel de monitoramento da rede.
+- Painel central de equipamentos.
+- Terminal funcional.
+- Comandos `help` e `status`.
+- Estado inicial da missão.
+- Estrutura preparada para conectar os sistemas seguintes.
+
+Não implemente ainda os três incidentes completos.
+
+Entregue primeiro uma base pequena, funcional e fácil de expandir.
