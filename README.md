@@ -63,7 +63,7 @@ O projeto usa o renderer `gl_compatibility` e uma janela de referência de 1280 
 3. Clone o repositório:
 
    ```powershell
-   git clone <URL_DO_REPOSITORIO>
+   git clone https://github.com/leorohrba/Lost-in-Transmission
    cd "Lost in Transmission"
    ```
 
@@ -89,7 +89,7 @@ godot.exe --path .
 3. Clone o repositório:
 
    ```bash
-   git clone <URL_DO_REPOSITORIO>
+   git clone https://github.com/leorohrba/Lost-in-Transmission
    cd "Lost in Transmission"
    ```
 
@@ -111,7 +111,7 @@ Se o executável tiver outro nome na sua instalação, use o caminho corresponde
 3. Clone o repositório:
 
    ```bash
-   git clone <URL_DO_REPOSITORIO>
+   git clone https://github.com/leorohrba/Lost-in-Transmission
    cd "Lost in Transmission"
    ```
 
