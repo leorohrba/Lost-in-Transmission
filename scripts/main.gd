@@ -1,5 +1,7 @@
 extends Control
 
+signal close_requested
+
 const BG_COLOR: Color = Color("#07101a")
 const PANEL_COLOR: Color = Color("#0d1b29")
 const PANEL_BORDER: Color = Color("#1d3b4d")
@@ -38,6 +40,9 @@ var tutorial_hidden: bool = false
 var tutorial_hint_level: int = 0
 var previous_tutorial_stage: int = -1
 var mission_started_at: int = 0
+var equipment_tabs: TabContainer
+var close_button: Button
+var active_equipment_screen_id: StringName = &""
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -93,6 +98,13 @@ func _build_interface() -> void:
 	header_row.add_child(mission_status_label)
 	mission_time_label = _label("TEMPO  00:00", 13, MUTED_COLOR)
 	header_row.add_child(mission_time_label)
+	close_button = Button.new()
+	close_button.name = "CloseConsoleButton"
+	close_button.text = "VOLTAR À NAVE"
+	close_button.tooltip_text = "Fechar o console e retornar à nave"
+	close_button.visible = false
+	close_button.pressed.connect(close_equipment_screen)
+	header_row.add_child(close_button)
 
 	tutorial_panel = _panel()
 	content.add_child(tutorial_panel)
@@ -150,7 +162,7 @@ func _build_interface() -> void:
 	main_row.add_child(equipment)
 	var equipment_box: VBoxContainer = _section_box(equipment, "CONSOLE DE EQUIPAMENTOS")
 	equipment_box.add_child(_label("SELECIONE UM EQUIPAMENTO", 12, MUTED_COLOR))
-	var equipment_tabs: TabContainer = TabContainer.new()
+	equipment_tabs = TabContainer.new()
 	equipment_tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	equipment_tabs.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	equipment_box.add_child(equipment_tabs)
@@ -282,6 +294,33 @@ func _build_interface() -> void:
 	command_input.focus_exited.connect(_on_command_focus_exited)
 	command_row.add_child(command_input)
 	_append_terminal("Lost in Transmission maintenance shell v0.1\nLINK: /dev/comm-console  |  MODE: SIMULATED\nType 'help' to list available commands.\n\n")
+
+func open_equipment_screen(screen_id: StringName) -> void:
+	active_equipment_screen_id = screen_id
+	close_button.visible = true
+	visible = true
+	match screen_id:
+		&"network":
+			equipment_tabs.current_tab = 1
+		&"services":
+			equipment_tabs.current_tab = 2
+		_:
+			equipment_tabs.current_tab = 0
+	if screen_id == &"terminal":
+		command_input.call_deferred("grab_focus")
+
+func close_equipment_screen() -> void:
+	if not close_button.visible:
+		return
+	close_button.visible = false
+	visible = false
+	active_equipment_screen_id = &""
+	close_requested.emit()
+
+func _input(event: InputEvent) -> void:
+	if close_button.visible and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
+		close_equipment_screen()
+		get_viewport().set_input_as_handled()
 
 func _panel() -> PanelContainer:
 	var panel: PanelContainer = PanelContainer.new()
