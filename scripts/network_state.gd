@@ -15,6 +15,17 @@ var https_service_enabled: bool = false
 var certificate_valid: bool = false
 var https_request_verified: bool = false
 
+func reset_mission() -> void:
+	frequency_index = 1
+	modulation_index = 2
+	ip_address = "10.0.1.20"
+	subnet_mask = "255.255.255.0"
+	gateway = "10.0.1.1"
+	https_service_enabled = false
+	certificate_valid = false
+	https_request_verified = false
+	changed.emit()
+
 func set_frequency(index: int) -> void:
 	if index < 0 or index >= FREQUENCIES.size():
 		return
@@ -156,5 +167,7 @@ func get_curl_result(url: String) -> String:
 		return "curl: (7) Failed to connect to ground-control.local port 443: Connection refused"
 	if url.begins_with("https") and not certificate_valid:
 		return "curl: (60) SSL certificate problem: certificate validation failed"
-	https_request_verified = true
+	if not https_request_verified:
+		https_request_verified = true
+		changed.emit()
 	return "HTTP/1.1 200 OK\nContent-Type: application/json\n\n{\"status\":\"communication-restored\"}"

@@ -1,0 +1,62 @@
+[gd_resource type="Theme" format=3 uid="uid://cebamkin24ix6"]
+
+[ext_resource type="Texture2D" uid="uid://etdrhplakijg" path="res://assets/ui/kenney_ui-pack-space-expansion/PNG/Yellow/Default/bar_square_large.png" id="1_button"]
+[ext_resource type="Texture2D" uid="uid://cyaocjfwiosxu" path="res://assets/ui/kenney_ui-pack-space-expansion/PNG/Yellow/Default/button_square_header_large_rectangle.png" id="2_panel"]
+
+[sub_resource type="StyleBoxTexture" id="ButtonHover"]
+content_margin_left = 14.0
+content_margin_top = 5.0
+content_margin_right = 14.0
+content_margin_bottom = 5.0
+texture = ExtResource("1_button")
+texture_margin_left = 10.0
+texture_margin_top = 6.0
+texture_margin_right = 10.0
+texture_margin_bottom = 6.0
+modulate_color = Color(1, 0.88, 0.55, 1)
+
+[sub_resource type="StyleBoxTexture" id="ButtonNormal"]
+content_margin_left = 14.0
+content_margin_top = 5.0
+content_margin_right = 14.0
+content_margin_bottom = 5.0
+texture = ExtResource("1_button")
+texture_margin_left = 10.0
+texture_margin_top = 6.0
+texture_margin_right = 10.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="ButtonPressed"]
+content_margin_left = 14.0
+content_margin_top = 5.0
+content_margin_right = 14.0
+content_margin_bottom = 5.0
+texture = ExtResource("1_button")
+texture_margin_left = 10.0
+texture_margin_top = 6.0
+texture_margin_right = 10.0
+texture_margin_bottom = 6.0
+modulate_color = Color(0.82, 0.68, 0.38, 1)
+
+[sub_resource type="StyleBoxTexture" id="PanelStyle"]
+content_margin_left = 20.0
+content_margin_top = 8.0
+content_margin_right = 20.0
+content_margin_bottom = 16.0
+texture = ExtResource("2_panel")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+
+[resource]
+default_font_size = 17
+Button/colors/font_color = Color(0.13, 0.16, 0.21, 1)
+Button/colors/font_disabled_color = Color(0.45, 0.46, 0.5, 1)
+Button/colors/font_hover_color = Color(0.13, 0.16, 0.21, 1)
+Button/colors/font_pressed_color = Color(0.13, 0.16, 0.21, 1)
+Button/styles/focus = SubResource("ButtonHover")
+Button/styles/hover = SubResource("ButtonHover")
+Button/styles/normal = SubResource("ButtonNormal")
+Button/styles/pressed = SubResource("ButtonPressed")
+PanelContainer/styles/panel = SubResource("PanelStyle")

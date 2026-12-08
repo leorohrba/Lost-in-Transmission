@@ -11,12 +11,13 @@ config_version=5
 [application]
 
 config/name="Lost in Transmission"
-run/main_scene="res://scenes/ship_interior.tscn"
+run/main_scene="res://scenes/main_menu.tscn"
 config/features=PackedStringArray("4.7")
 
 [autoload]
 
 NetworkState="*res://scripts/network_state.gd"
+MissionManager="*res://scripts/mission_manager.gd"
 
 [display]
 
@@ -29,6 +30,7 @@ window/stretch/mode="canvas_items"
 [gui]
 
 theme/default_font_multichannel_signed_distance_field=true
+theme/custom="res://ui/game_theme.tres"
 
 [rendering]
 

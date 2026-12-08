@@ -78,23 +78,25 @@ func _run_tests() -> void:
 	_check(not floor_layer.collision_enabled, "Floor layer does not block movement")
 	_check(walls_layer.collision_enabled, "Walls layer blocks movement")
 	_check((interior.get_node("RoomBounds/Top").shape as RectangleShape2D).size == Vector2(816, 24), "Room bounds align with the wall perimeter")
-	var workstation: Sprite2D = interior.get_node("Furniture/Workstation") as Sprite2D
-	var workstation_atlas: AtlasTexture = workstation.texture as AtlasTexture
-	_check(workstation_atlas != null and workstation_atlas.region == Rect2(144, 0, 48, 80), "Computer workstation uses its verified prop region")
-	var control_desk: Sprite2D = interior.get_node("Furniture/ControlDesk") as Sprite2D
-	var control_desk_atlas: AtlasTexture = control_desk.texture as AtlasTexture
-	_check(control_desk_atlas != null and control_desk_atlas.region == Rect2(192, 0, 96, 80), "Wide control desk uses its verified prop region")
+	var radio_station: Sprite2D = interior.get_node("Furniture/RadioStation") as Sprite2D
+	_check(radio_station.texture.resource_path == "res://assets/tilesets/Inside/radio_sprite.png", "Radio screen has its dedicated radio sprite")
+	var network_station: Sprite2D = interior.get_node("Furniture/NetworkStation") as Sprite2D
+	_check(network_station.texture.resource_path == "res://assets/tilesets/Inside/sprite_pc_1.png", "Network settings have their dedicated computer sprite")
+	var services_station: Sprite2D = interior.get_node("Furniture/ServicesStation") as Sprite2D
+	_check(services_station.texture.resource_path == "res://assets/tilesets/Inside/pc_sprite_2.png", "Services and certificates have their dedicated computer sprite")
+	var terminal_station: Sprite2D = interior.get_node("Furniture/TerminalStation") as Sprite2D
+	_check(terminal_station.texture.resource_path == "res://assets/tilesets/Inside/pc_sprite_3.png", "Command terminal has its dedicated computer sprite")
 	_check(interior.get_node("Interactables") is Node2D, "Interactables container is ready")
 	_check(interior.get_node("UI") is CanvasLayer, "UI canvas layer is ready")
 	_check(not technical_console.visible, "Technical console starts hidden in the ship interior")
 	_check(player.movement_enabled, "Player can move before opening equipment screens")
-	_check(ProjectSettings.get_setting("application/run/main_scene") == "res://scenes/ship_interior.tscn", "Game starts in ShipInterior")
+	_check(ProjectSettings.get_setting("application/run/main_scene") == "res://scenes/main_menu.tscn", "Game starts in the main menu")
 
 	var equipment_access_points: Array[Dictionary] = [
-		{"screen_id": &"radio", "position": Vector2(-180, -38)},
-		{"screen_id": &"network", "position": Vector2(-140, -38)},
-		{"screen_id": &"services", "position": Vector2(60, -38)},
-		{"screen_id": &"terminal", "position": Vector2(100, -38)},
+		{"screen_id": &"radio", "position": Vector2(-285, -40)},
+		{"screen_id": &"network", "position": Vector2(-125, -40)},
+		{"screen_id": &"services", "position": Vector2(45, -40)},
+		{"screen_id": &"terminal", "position": Vector2(240, -40)},
 	]
 	for access_index: int in equipment_access_points.size():
 		var access_point: Dictionary = equipment_access_points[access_index]
@@ -157,12 +159,12 @@ func _run_tests() -> void:
 	_check(player.global_position.x >= 48.0 and player.global_position.x < 72.0, "Walls atlas tile blocks the player")
 	walls.erase_cell(Vector2i(3, 0))
 	walls.update_internals()
-	player.global_position = Vector2(100, 0)
+	player.global_position = Vector2(45, 0)
 	Input.action_press("move_up")
 	for _frame: int in 60:
 		await physics_frame
 	Input.action_release("move_up")
-	_check(player.global_position.y > -60.0 and player.global_position.y < -30.0, "Workstation furniture blocks the player")
+	_check(player.global_position.y > -60.0 and player.global_position.y < -30.0, "Services station blocks the player")
 
 	interior.queue_free()
 	await process_frame

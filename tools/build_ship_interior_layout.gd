@@ -34,19 +34,23 @@ func _initialize() -> void:
 	var interior: Node2D = source_scene.instantiate() as Node2D
 	var floor_layer: TileMapLayer = interior.get_node("Floor") as TileMapLayer
 	var walls_layer: TileMapLayer = interior.get_node("Walls") as TileMapLayer
-	var decorations_layer: TileMapLayer = interior.get_node("Decorations") as TileMapLayer
+	var decorations_layer: TileMapLayer = _get_or_create_layer(interior, "Decorations", floor_layer.tile_set, -8)
 	var floor_details_layer: TileMapLayer = _get_or_create_layer(interior, "FloorDetails", floor_layer.tile_set, -9)
 	walls_layer.position = Vector2.ZERO
 	decorations_layer.position = Vector2(12, 12)
 	floor_details_layer.position = Vector2(12, 12)
-	_set_local_position(interior, "Furniture/ControlDesk", Vector2(-150, -120))
-	_set_local_position(interior, "Furniture/Workstation", Vector2(100, -120))
-	_set_local_position(interior, "FurnitureCollisions/ControlDeskBlocker", Vector2(-150, -72))
-	_set_local_position(interior, "FurnitureCollisions/WorkstationBlocker", Vector2(100, -72))
-	_set_local_position(interior, "Interactables/RadioScreen", Vector2(-180, -38))
-	_set_local_position(interior, "Interactables/NetworkScreen", Vector2(-140, -38))
-	_set_local_position(interior, "Interactables/ServicesScreen", Vector2(60, -38))
-	_set_local_position(interior, "Interactables/MaintenanceTerminal", Vector2(100, -38))
+	_set_local_position(interior, "Furniture/RadioStation", Vector2(-285, -94))
+	_set_local_position(interior, "Furniture/NetworkStation", Vector2(-125, -105))
+	_set_local_position(interior, "Furniture/ServicesStation", Vector2(45, -130))
+	_set_local_position(interior, "Furniture/TerminalStation", Vector2(240, -124))
+	_set_local_position(interior, "FurnitureCollisions/RadioStationBlocker", Vector2(-285, -72))
+	_set_local_position(interior, "FurnitureCollisions/NetworkStationBlocker", Vector2(-125, -72))
+	_set_local_position(interior, "FurnitureCollisions/ServicesStationBlocker", Vector2(45, -72))
+	_set_local_position(interior, "FurnitureCollisions/TerminalStationBlocker", Vector2(240, -72))
+	_set_local_position(interior, "Interactables/RadioScreen", Vector2(-285, -40))
+	_set_local_position(interior, "Interactables/NetworkScreen", Vector2(-125, -40))
+	_set_local_position(interior, "Interactables/ServicesScreen", Vector2(45, -40))
+	_set_local_position(interior, "Interactables/MaintenanceTerminal", Vector2(240, -40))
 	(interior.get_node("Camera2D") as Camera2D).zoom = Vector2(1.25, 1.25)
 	_configure_room_bounds(interior)
 	floor_layer.clear()

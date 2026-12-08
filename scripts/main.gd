@@ -2,12 +2,13 @@ extends Control
 
 signal close_requested
 
-const BG_COLOR: Color = Color("#07101a")
-const PANEL_COLOR: Color = Color("#0d1b29")
-const PANEL_BORDER: Color = Color("#1d3b4d")
-const TEXT_COLOR: Color = Color("#c7d9de")
-const MUTED_COLOR: Color = Color("#76929b")
-const ACCENT_COLOR: Color = Color("#56d6c9")
+const BG_COLOR: Color = Color("#111a22")
+const PANEL_BORDER: Color = Color("#8b929c")
+const TEXT_COLOR: Color = Color("#202833")
+const MUTED_COLOR: Color = Color("#53616d")
+const ACCENT_COLOR: Color = Color("#765600")
+const WARNING_COLOR: Color = Color("#895a00")
+const ERROR_COLOR: Color = Color("#a32323")
 const TERMINAL_BG: Color = Color("#050b10")
 const TERMINAL_TEXT: Color = Color("#d9f4ed")
 const TERMINAL_MUTED: Color = Color("#6d8d91")
@@ -27,6 +28,9 @@ var gateway_input: LineEdit
 var network_feedback_label: Label
 var service_status_label: Label
 var certificate_status_label: Label
+var enable_https_button: Button
+var apply_network_button: Button
+var validate_certificate_button: Button
 var mission_complete_reported: bool = false
 var tutorial_panel: PanelContainer
 var tutorial_title_label: Label
@@ -36,12 +40,17 @@ var tutorial_hint_button: Button
 var tutorial_toggle_button: Button
 var incident_status_label: Label
 var mission_time_label: Label
-var tutorial_hidden: bool = false
+var tutorial_hidden: bool = true
 var tutorial_hint_level: int = 0
 var previous_tutorial_stage: int = -1
 var mission_started_at: int = 0
 var equipment_tabs: TabContainer
 var close_button: Button
+var screen_title_label: Label
+var equipment_row: HBoxContainer
+var monitor_panel: PanelContainer
+var equipment_panel: PanelContainer
+var terminal_panel: PanelContainer
 var active_equipment_screen_id: StringName = &""
 
 func _ready() -> void:
@@ -83,13 +92,13 @@ func _build_interface() -> void:
 	content.add_child(header)
 	var header_row: HBoxContainer = HBoxContainer.new()
 	header.add_child(header_row)
-	var title: Label = _label("Lost in Transmission  //  CONSOLE DE OPERAÇÕES", 22, ACCENT_COLOR)
-	header_row.add_child(title)
+	screen_title_label = _label("Lost in Transmission  //  CONSOLE DE OPERAÇÕES", 22, ACCENT_COLOR)
+	header_row.add_child(screen_title_label)
 	var spacer: Control = Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header_row.add_child(spacer)
 	tutorial_toggle_button = Button.new()
-	tutorial_toggle_button.text = "TUTORIAL"
+	tutorial_toggle_button.text = "MOSTRAR TUTORIAL" if tutorial_hidden else "TUTORIAL"
 	tutorial_toggle_button.tooltip_text = "Mostrar ou ocultar as orientações da missão"
 	tutorial_toggle_button.pressed.connect(_toggle_tutorial)
 	header_row.add_child(tutorial_toggle_button)
@@ -107,6 +116,7 @@ func _build_interface() -> void:
 	header_row.add_child(close_button)
 
 	tutorial_panel = _panel()
+	tutorial_panel.visible = not tutorial_hidden
 	content.add_child(tutorial_panel)
 	var tutorial_box: VBoxContainer = _section_box(tutorial_panel, "BRIEFING DA MISSÃO  //  RESTABELECER COMUNICAÇÃO")
 	tutorial_title_label = _label("", 15, TEXT_COLOR)
@@ -138,33 +148,41 @@ func _build_interface() -> void:
 	workspace.add_theme_constant_override("separation", 14)
 	workspace_scroll.add_child(workspace)
 
-	var main_row: HBoxContainer = HBoxContainer.new()
-	main_row.custom_minimum_size.y = 370
-	main_row.add_theme_constant_override("separation", 14)
-	workspace.add_child(main_row)
+	equipment_row = HBoxContainer.new()
+	equipment_row.custom_minimum_size.y = 370
+	equipment_row.add_theme_constant_override("separation", 14)
+	workspace.add_child(equipment_row)
 
-	var monitor: PanelContainer = _panel()
-	monitor.custom_minimum_size.x = 280
-	main_row.add_child(monitor)
-	var monitor_box: VBoxContainer = _section_box(monitor, "MONITOR DE REDE")
+	monitor_panel = _panel()
+	monitor_panel.custom_minimum_size.x = 280
+	equipment_row.add_child(monitor_panel)
+	var monitor_box: VBoxContainer = _section_box(monitor_panel, "MONITOR DE REDE")
 	monitor_status_label = _label("", 14, TEXT_COLOR)
 	monitor_status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	monitor_box.add_child(monitor_status_label)
-	monitor_box.add_child(_label("\nTOPOLOGY", 12, MUTED_COLOR))
+	monitor_box.add_child(_label("\nTOPOLOGIA", 12, MUTED_COLOR))
 	monitor_box.add_child(_label("ESTAÇÃO ORBITAL\n      |\nTRANSCEPTOR DE RÁDIO\n      |\nGATEWAY TERRESTRE\n      |\nSERVIDOR DE CONTROLE TERRESTRE", 15, TEXT_COLOR))
 	monitor_box.add_spacer(false)
 	incident_status_label = _label("", 12, MUTED_COLOR)
 	incident_status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	monitor_box.add_child(incident_status_label)
 
-	var equipment: PanelContainer = _panel()
-	equipment.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	main_row.add_child(equipment)
-	var equipment_box: VBoxContainer = _section_box(equipment, "CONSOLE DE EQUIPAMENTOS")
-	equipment_box.add_child(_label("SELECIONE UM EQUIPAMENTO", 12, MUTED_COLOR))
+	equipment_panel = _panel()
+	equipment_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	equipment_row.add_child(equipment_panel)
+	var equipment_box: VBoxContainer = _section_box(equipment_panel, "CONSOLE DE EQUIPAMENTOS")
+	equipment_box.add_child(_label("ESTADO E CONTROLES DO APARELHO", 12, MUTED_COLOR))
 	equipment_tabs = TabContainer.new()
 	equipment_tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	equipment_tabs.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	equipment_tabs.tabs_visible = false
+	var equipment_page_style: StyleBoxFlat = StyleBoxFlat.new()
+	equipment_page_style.bg_color = Color("#f0f1f5")
+	equipment_page_style.content_margin_left = 10
+	equipment_page_style.content_margin_top = 10
+	equipment_page_style.content_margin_right = 10
+	equipment_page_style.content_margin_bottom = 10
+	equipment_tabs.add_theme_stylebox_override("panel", equipment_page_style)
 	equipment_box.add_child(equipment_tabs)
 
 	var radio_page: VBoxContainer = VBoxContainer.new()
@@ -218,7 +236,7 @@ func _build_interface() -> void:
 	network_page.add_child(_label("Gateway padrão", 13, TEXT_COLOR))
 	gateway_input = _network_input("Gateway padrão", NetworkState.gateway)
 	network_page.add_child(gateway_input)
-	var apply_network_button: Button = Button.new()
+	apply_network_button = Button.new()
 	apply_network_button.text = "APLICAR CONFIGURAÇÃO DE REDE"
 	apply_network_button.tooltip_text = "Validar e aplicar as configurações simuladas de rede"
 	apply_network_button.pressed.connect(_on_apply_network)
@@ -235,25 +253,27 @@ func _build_interface() -> void:
 	services_page.add_child(_label("SERVIÇOS TERRESTRES", 17, TEXT_COLOR))
 	service_status_label = _label("", 14, TEXT_COLOR)
 	services_page.add_child(service_status_label)
-	var enable_service_button: Button = Button.new()
-	enable_service_button.text = "ATIVAR SERVIÇO HTTPS"
-	enable_service_button.pressed.connect(_on_enable_https)
-	services_page.add_child(enable_service_button)
+	enable_https_button = Button.new()
+	enable_https_button.text = "ATIVAR SERVIÇO HTTPS"
+	enable_https_button.pressed.connect(_on_enable_https)
+	services_page.add_child(enable_https_button)
 	certificate_status_label = _label("", 14, TEXT_COLOR)
 	services_page.add_child(certificate_status_label)
-	var validate_certificate_button: Button = Button.new()
+	validate_certificate_button = Button.new()
 	validate_certificate_button.text = "VALIDAR CERTIFICADO DE ground-control.local"
 	validate_certificate_button.pressed.connect(_on_validate_certificate)
 	services_page.add_child(validate_certificate_button)
 	services_page.add_spacer(false)
 	services_page.add_child(_label("Verifique o serviço final com:\ncurl https://ground-control.local", 13, MUTED_COLOR))
-	equipment_box.add_child(_label("Escolha um módulo acima para consultar seu estado atual.", 12, MUTED_COLOR))
+	equipment_box.add_child(_label("O estado e os controles deste aparelho são atualizados em tempo real.", 12, MUTED_COLOR))
 
-	var terminal: PanelContainer = _panel()
-	terminal.custom_minimum_size.y = 250
-	workspace.add_child(terminal)
-	terminal.gui_input.connect(_on_terminal_gui_input)
-	var terminal_box: VBoxContainer = _section_box(terminal, "TERMINAL DE MANUTENÇÃO")
+	terminal_panel = _panel()
+	terminal_panel.custom_minimum_size.y = 430
+	terminal_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	terminal_panel.visible = false
+	workspace.add_child(terminal_panel)
+	terminal_panel.gui_input.connect(_on_terminal_gui_input)
+	var terminal_box: VBoxContainer = _section_box(terminal_panel, "TERMINAL DE MANUTENÇÃO")
 	terminal_box.add_theme_constant_override("separation", 8)
 	terminal_output = RichTextLabel.new()
 	terminal_output.bbcode_enabled = false
@@ -299,15 +319,33 @@ func open_equipment_screen(screen_id: StringName) -> void:
 	active_equipment_screen_id = screen_id
 	close_button.visible = true
 	visible = true
+	var screen_title: String = "EQUIPAMENTO"
 	match screen_id:
 		&"network":
 			equipment_tabs.current_tab = 1
+			screen_title = "CONFIGURAÇÃO DE REDE"
+			ip_input.text = NetworkState.ip_address
+			mask_input.text = NetworkState.subnet_mask
+			gateway_input.text = NetworkState.gateway
 		&"services":
 			equipment_tabs.current_tab = 2
+			screen_title = "SERVIÇOS E CERTIFICADO TLS"
+		&"terminal":
+			screen_title = "TERMINAL DE MANUTENÇÃO"
 		_:
 			equipment_tabs.current_tab = 0
+			screen_title = "PAINEL DE RÁDIO"
+	equipment_row.visible = screen_id != &"terminal"
+	terminal_panel.visible = screen_id == &"terminal"
+	screen_title_label.text = "Lost in Transmission  //  %s" % screen_title
 	if screen_id == &"terminal":
 		command_input.call_deferred("grab_focus")
+	elif screen_id == &"network":
+		ip_input.call_deferred("grab_focus")
+	elif screen_id == &"services":
+		enable_https_button.call_deferred("grab_focus")
+	else:
+		frequency_option.call_deferred("grab_focus")
 
 func close_equipment_screen() -> void:
 	if not close_button.visible:
@@ -325,9 +363,9 @@ func _input(event: InputEvent) -> void:
 func _panel() -> PanelContainer:
 	var panel: PanelContainer = PanelContainer.new()
 	var style: StyleBoxFlat = StyleBoxFlat.new()
-	style.bg_color = PANEL_COLOR
-	style.border_color = PANEL_BORDER
-	style.set_border_width_all(1)
+	style.bg_color = Color("#d9dce6")
+	style.border_color = Color("#ffc900")
+	style.set_border_width_all(2)
 	style.set_corner_radius_all(3)
 	style.content_margin_left = 18
 	style.content_margin_top = 14
@@ -401,16 +439,16 @@ func _on_apply_network() -> void:
 		network_feedback_label.add_theme_color_override("font_color", ACCENT_COLOR)
 	else:
 		network_feedback_label.text = "VALOR IPv4 INVÁLIDO\nUse quatro octetos numéricos entre 0 e 255."
-		network_feedback_label.add_theme_color_override("font_color", Color("#f07c78"))
-	command_input.grab_focus()
+		network_feedback_label.add_theme_color_override("font_color", ERROR_COLOR)
+	apply_network_button.grab_focus()
 
 func _on_enable_https() -> void:
 	NetworkState.enable_https_service()
-	command_input.grab_focus()
+	enable_https_button.grab_focus()
 
 func _on_validate_certificate() -> void:
 	NetworkState.validate_certificate("ground-control.local")
-	command_input.grab_focus()
+	validate_certificate_button.grab_focus()
 
 func _network_input(label_text: String, initial_value: String) -> LineEdit:
 	var input: LineEdit = LineEdit.new()
@@ -513,12 +551,12 @@ func _refresh_interface() -> void:
 	radio_metrics_label.text = "SNR  %+.1f dB     BER  %s" % [NetworkState.get_snr(), NetworkState.get_ber()]
 	if is_instance_valid(service_status_label):
 		service_status_label.text = "TCP / 443       %s\nEndpoint HTTPS  ground-control.local" % NetworkState.get_service_state()
-		service_status_label.add_theme_color_override("font_color", ACCENT_COLOR if NetworkState.https_service_enabled else Color("#f0c674"))
+		service_status_label.add_theme_color_override("font_color", ACCENT_COLOR if NetworkState.https_service_enabled else WARNING_COLOR)
 		certificate_status_label.text = "Certificado TLS  %s" % ("VÁLIDO" if NetworkState.certificate_valid else "INVÁLIDO / PENDENTE")
-		certificate_status_label.add_theme_color_override("font_color", ACCENT_COLOR if NetworkState.certificate_valid else Color("#f07c78"))
+		certificate_status_label.add_theme_color_override("font_color", ACCENT_COLOR if NetworkState.certificate_valid else ERROR_COLOR)
 	if is_instance_valid(network_feedback_label):
 		network_feedback_label.text = "REDE %s" % NetworkState.get_ip_state()
-		network_feedback_label.add_theme_color_override("font_color", ACCENT_COLOR if NetworkState.is_network_operational() else Color("#f0c674"))
+		network_feedback_label.add_theme_color_override("font_color", ACCENT_COLOR if NetworkState.is_network_operational() else WARNING_COLOR)
 	var tutorial_stage: int = _get_tutorial_stage()
 	incident_status_label.text = "PROGRESSO DOS INCIDENTES\n[1] Interferência de rádio     %s\n[2] Configuração de rede       %s\n[3] Conexão segura             %s" % [
 		"RESOLVIDO" if tutorial_stage > 0 else "ATIVO",
@@ -535,4 +573,4 @@ func _refresh_interface() -> void:
 			mission_complete_reported = true
 	else:
 		mission_status_label.text = "MISSÃO ATIVA  //  RÁDIO %s" % radio_state
-		mission_status_label.add_theme_color_override("font_color", ACCENT_COLOR if radio_state == "OPERATIONAL" else Color("#f0c674"))
+		mission_status_label.add_theme_color_override("font_color", ACCENT_COLOR if radio_state == "OPERATIONAL" else WARNING_COLOR)

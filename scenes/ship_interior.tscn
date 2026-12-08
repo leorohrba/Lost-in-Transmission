@@ -1,11 +1,14 @@
-[gd_scene format=4 uid="uid://bfmnbh60s0yl3"]
+[gd_scene format=4 uid="uid://crgn46gsdsc2t"]
 
 [ext_resource type="TileSet" uid="uid://5khs2g6iaspt" path="res://assets/tilesets/Inside/ship_interior_tileset.tres" id="1_tileset"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
-[ext_resource type="Texture2D" uid="uid://b17yp51m10bok" path="res://assets/tilesets/Inside/Tileset_SciFi_Arpartment_2_Rasak.png" id="3_apartment_props"]
 [ext_resource type="Script" uid="uid://clqbtl0h6fmyi" path="res://scripts/ship_interior.gd" id="4_ship_interior_script"]
 [ext_resource type="PackedScene" path="res://scenes/interactables/equipment_interactable.tscn" id="5_equipment_interactable"]
 [ext_resource type="PackedScene" path="res://scenes/main.tscn" id="6_technical_console"]
+[ext_resource type="Texture2D" uid="uid://t2tq5c4k6s0y" path="res://assets/tilesets/Inside/radio_sprite.png" id="7_radio_sprite"]
+[ext_resource type="Texture2D" uid="uid://c2k5sinah43ns" path="res://assets/tilesets/Inside/sprite_pc_1.png" id="8_network_pc_sprite"]
+[ext_resource type="Texture2D" uid="uid://bmhdmkjd4ehxm" path="res://assets/tilesets/Inside/pc_sprite_2.png" id="9_services_pc_sprite"]
+[ext_resource type="Texture2D" uid="uid://bur55730o35oe" path="res://assets/tilesets/Inside/pc_sprite_3.png" id="10_terminal_pc_sprite"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]
 size = Vector2(816, 24)
@@ -13,25 +16,23 @@ size = Vector2(816, 24)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bottom"]
 size = Vector2(816, 24)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_6n5nh"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l23ay"]
 size = Vector2(24, 432)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_pmc0s"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cqna5"]
 size = Vector2(24, 432)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_control_desk"]
-atlas = ExtResource("3_apartment_props")
-region = Rect2(192, 0, 96, 80)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_radio_station"]
+size = Vector2(40, 14)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_workstation"]
-atlas = ExtResource("3_apartment_props")
-region = Rect2(144, 0, 48, 80)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_control_desk"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_network_station"]
 size = Vector2(88, 14)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_workstation"]
-size = Vector2(48, 14)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_services_station"]
+size = Vector2(128, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_terminal_station"]
+size = Vector2(88, 14)
 
 [node name="ShipInterior" type="Node2D" unique_id=1357727289]
 script = ExtResource("4_ship_interior_script")
@@ -48,28 +49,31 @@ tile_set = ExtResource("1_tileset")
 collision_enabled = false
 
 [node name="Walls" type="TileMapLayer" parent="." unique_id=364381440]
-tile_map_data = PackedByteArray("AADw/wgAAgAFAAwAAAD0/wgAAgAFAAwAAAD4/wgAAgAFAAwAAAD8/wgAAgAFAAwAAAAAAAgAAgAFAAwAAAAEAAgAAgAFAAwAAAAIAAgAAgAFAAwAAAAMAAgAAgAFAAwAAAAQAPj/AgAEAA4AAAAQAPz/AgAEAA4AAAAQAAAAAgAEAA4AAAAQAAQAAgAEAA4AAADv//f/AgAHAAsAAAAQAPf/AgAGAAsAAADv/wgAAgAHAAoAAAAQAAgAAgAGAAoAAADw//f/AgAFAA8AAADx//f/AgAFAA8AAADx/wgAAgAFAAwAAADy//f/AgAFAA8AAADy/wgAAgAFAAwAAADz//f/AgAFAA8AAADz/wgAAgAFAAwAAAD0//f/AgAFAA8AAAD1//f/AgAFAA8AAAD1/wgAAgAFAAwAAAD2//f/AgAFAA8AAAD2/wgAAgAFAAwAAAD3//f/AgAFAA8AAAD3/wgAAgAFAAwAAAD4//f/AgAFAA8AAAD5//f/AgAFAA8AAAD5/wgAAgAFAAwAAAD6//f/AgAFAA8AAAD6/wgAAgAFAAwAAAD7//f/AgAFAA8AAAD7/wgAAgAFAAwAAAD8//f/AgAFAA8AAAD9//f/AgAFAA8AAAD9/wgAAgAFAAwAAAD+//f/AgAFAA8AAAD+/wgAAgAFAAwAAAD///f/AgAFAA8AAAD//wgAAgAFAAwAAAAAAPf/AgAFAA8AAAABAPf/AgAFAA8AAAABAAgAAgAFAAwAAAACAPf/AgAFAA8AAAACAAgAAgAFAAwAAAADAPf/AgAFAA8AAAADAAgAAgAFAAwAAAAEAPf/AgAFAA8AAAAFAPf/AgAFAA8AAAAFAAgAAgAFAAwAAAAGAPf/AgAFAA8AAAAGAAgAAgAFAAwAAAAHAPf/AgAFAA8AAAAHAAgAAgAFAAwAAAAIAPf/AgAFAA8AAAAJAPf/AgAFAA8AAAAJAAgAAgAFAAwAAAAKAPf/AgAFAA8AAAAKAAgAAgAFAAwAAAALAPf/AgAFAA8AAAALAAgAAgAFAAwAAAAMAPf/AgAFAA8AAAANAPf/AgAFAA8AAAANAAgAAgAFAAwAAAAOAPf/AgAFAA8AAAAOAAgAAgAFAAwAAAAPAPf/AgAFAA8AAAAPAAgAAgAFAAwAAADv//j/AgAHAA0AAADv//n/AgAHAA0AAAAQAPn/AgAEAA4AAADv//r/AgAHAA0AAAAQAPr/AgAEAA4AAADv//v/AgAHAA0AAAAQAPv/AgAEAA4AAADv//z/AgAHAA0AAADv//3/AgAHAA0AAAAQAP3/AgAEAA4AAADv//7/AgAHAA0AAAAQAP7/AgAEAA4AAADv////AgAHAA0AAAAQAP//AgAEAA4AAADv/wAAAgAHAA0AAADv/wEAAgAHAA0AAAAQAAEAAgAEAA4AAADv/wIAAgAHAA0AAAAQAAIAAgAEAA4AAADv/wMAAgAHAA0AAAAQAAMAAgAEAA4AAADv/wQAAgAHAA0AAADv/wUAAgAHAA0AAAAQAAUAAgAEAA4AAADv/wYAAgAHAA0AAAAQAAYAAgAEAA4AAADv/wcAAgAHAA0AAAAQAAcAAgAEAA4AAAA=")
+tile_map_data = PackedByteArray("AADw/wgAAgAFAAwAAAD0/wgAAgAFAAwAAAD4/wgAAgAFAAwAAAD8/wgAAgAFAAwAAAAAAAgAAgAFAAwAAAAEAAgAAgAFAAwAAAAIAAgAAgAFAAwAAAAMAAgAAgAFAAwAAAAQAPj/AgAEAA4AAAAQAPz/AgAEAA4AAAAQAAAAAgAEAA4AAAAQAAQAAgAEAA4AAADv//f/AgAHAAsAAAAQAPf/AgAGAAsAAADv/wgAAgAHAAoAAAAQAAgAAgAGAAoAAADx/wgAAgAFAAwAAADy/wgAAgAFAAwAAADz/wgAAgAFAAwAAAD1/wgAAgAFAAwAAAD2/wgAAgAFAAwAAAD3/wgAAgAFAAwAAAD5/wgAAgAFAAwAAAD6/wgAAgAFAAwAAAD7/wgAAgAFAAwAAAD9/wgAAgAFAAwAAAD+/wgAAgAFAAwAAAD//wgAAgAFAAwAAAABAAgAAgAFAAwAAAACAAgAAgAFAAwAAAADAAgAAgAFAAwAAAAFAAgAAgAFAAwAAAAGAAgAAgAFAAwAAAAHAAgAAgAFAAwAAAAJAAgAAgAFAAwAAAAKAAgAAgAFAAwAAAALAAgAAgAFAAwAAAANAAgAAgAFAAwAAAAOAAgAAgAFAAwAAAAPAAgAAgAFAAwAAADv//j/AgAHAA0AAADv//n/AgAHAA0AAAAQAPn/AgAEAA4AAADv//r/AgAHAA0AAAAQAPr/AgAEAA4AAADv//v/AgAHAA0AAAAQAPv/AgAEAA4AAADv//z/AgAHAA0AAADv//3/AgAHAA0AAAAQAP3/AgAEAA4AAADv//7/AgAHAA0AAAAQAP7/AgAEAA4AAADv////AgAHAA0AAAAQAP//AgAEAA4AAADv/wAAAgAHAA0AAADv/wEAAgAHAA0AAAAQAAEAAgAEAA4AAADv/wIAAgAHAA0AAAAQAAIAAgAEAA4AAADv/wMAAgAHAA0AAAAQAAMAAgAEAA4AAADv/wQAAgAHAA0AAADv/wUAAgAHAA0AAAAQAAUAAgAEAA4AAADv/wYAAgAHAA0AAAAQAAYAAgAEAA4AAADv/wcAAgAHAA0AAAAQAAcAAgAEAA4AAADw//f/AgAGAA8AAADx//f/AgAGAA8AAADy//f/AgAGAA8AAADz//f/AgAGAA8AAAD0//f/AgAGAA8AAAD1//f/AgAGAA8AAAD2//f/AgAGAA8AAAD3//f/AgAGAA8AAAD4//f/AgAGAA8AAAD5//f/AgAGAA8AAAD6//f/AgAGAA8AAAD7//f/AgAGAA8AAAD8//f/AgAGAA8AAAD9//f/AgAGAA8AAAD+//f/AgAGAA8AAAD///f/AgAGAA8AAAAAAPf/AgAGAA8AAAABAPf/AgAGAA8AAAACAPf/AgAGAA8AAAADAPf/AgAGAA8AAAAEAPf/AgAGAA8AAAAFAPf/AgAGAA8AAAAGAPf/AgAGAA8AAAAHAPf/AgAGAA8AAAAIAPf/AgAGAA8AAAAJAPf/AgAGAA8AAAAKAPf/AgAGAA8AAAALAPf/AgAGAA8AAAAMAPf/AgAGAA8AAAANAPf/AgAGAA8AAAAOAPf/AgAGAA8AAAAPAPf/AgAGAA8AAAA=")
 tile_set = ExtResource("1_tileset")
 
 [node name="Interactables" type="Node2D" parent="." unique_id=530554772]
 z_index = 20
 
 [node name="RadioScreen" parent="Interactables" unique_id=1584779897 instance=ExtResource("5_equipment_interactable")]
-position = Vector2(-180, -38)
+position = Vector2(-285, -40)
 equipment_title = "PAINEL DE RÁDIO"
 
 [node name="NetworkScreen" parent="Interactables" unique_id=653127034 instance=ExtResource("5_equipment_interactable")]
-position = Vector2(-140, -38)
+position = Vector2(-125, -40)
+scale = Vector2(3, 1)
 screen_id = &"network"
 equipment_title = "CONFIGURAÇÃO DE REDE"
 
 [node name="ServicesScreen" parent="Interactables" unique_id=731395808 instance=ExtResource("5_equipment_interactable")]
-position = Vector2(60, -38)
+position = Vector2(45, -40)
+scale = Vector2(5, 1)
 screen_id = &"services"
 equipment_title = "SERVIÇOS E CERTIFICADO TLS"
 
 [node name="MaintenanceTerminal" parent="Interactables" unique_id=977077968 instance=ExtResource("5_equipment_interactable")]
-position = Vector2(100, -38)
+position = Vector2(240, -40)
+scale = Vector2(3, 1)
 screen_id = &"terminal"
 equipment_title = "TERMINAL DE MANUTENÇÃO"
 
@@ -86,42 +90,67 @@ shape = SubResource("RectangleShape2D_bottom")
 
 [node name="Left" type="CollisionShape2D" parent="RoomBounds" unique_id=2050207138]
 position = Vector2(-384, 0)
-shape = SubResource("RectangleShape2D_6n5nh")
+shape = SubResource("RectangleShape2D_l23ay")
 
 [node name="Right" type="CollisionShape2D" parent="RoomBounds" unique_id=371523679]
 position = Vector2(384, 0)
-shape = SubResource("RectangleShape2D_pmc0s")
+shape = SubResource("RectangleShape2D_cqna5")
 
 [node name="Player" parent="." unique_id=2102597019 instance=ExtResource("2_player")]
+z_index = 30
 
 [node name="Furniture" type="Node2D" parent="." unique_id=372288340]
 z_index = 10
 
-[node name="ControlDesk" type="Sprite2D" parent="Furniture" unique_id=1393727013]
+[node name="RadioStation" type="Sprite2D" parent="Furniture" unique_id=813845760]
 texture_filter = 1
-position = Vector2(-150, -120)
-texture = SubResource("AtlasTexture_control_desk")
+position = Vector2(-285, -94)
+texture = ExtResource("7_radio_sprite")
 
-[node name="Workstation" type="Sprite2D" parent="Furniture" unique_id=228797762]
+[node name="NetworkStation" type="Sprite2D" parent="Furniture" unique_id=1206132779]
 texture_filter = 1
-position = Vector2(100, -120)
-texture = SubResource("AtlasTexture_workstation")
+position = Vector2(-125, -105)
+texture = ExtResource("8_network_pc_sprite")
+
+[node name="ServicesStation" type="Sprite2D" parent="Furniture" unique_id=1225811380]
+texture_filter = 1
+position = Vector2(45, -130)
+texture = ExtResource("9_services_pc_sprite")
+
+[node name="TerminalStation" type="Sprite2D" parent="Furniture" unique_id=1558119584]
+texture_filter = 1
+position = Vector2(240, -124)
+texture = ExtResource("10_terminal_pc_sprite")
 
 [node name="FurnitureCollisions" type="Node2D" parent="." unique_id=940697659]
 
-[node name="ControlDeskBlocker" type="StaticBody2D" parent="FurnitureCollisions" unique_id=1273800690]
-position = Vector2(-150, -72)
+[node name="RadioStationBlocker" type="StaticBody2D" parent="FurnitureCollisions" unique_id=663384512]
+position = Vector2(-285, -72)
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="FurnitureCollisions/ControlDeskBlocker" unique_id=1174796524]
-shape = SubResource("RectangleShape2D_control_desk")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FurnitureCollisions/RadioStationBlocker" unique_id=575926316]
+shape = SubResource("RectangleShape2D_radio_station")
 
-[node name="WorkstationBlocker" type="StaticBody2D" parent="FurnitureCollisions" unique_id=1017941867]
-position = Vector2(100, -72)
+[node name="NetworkStationBlocker" type="StaticBody2D" parent="FurnitureCollisions" unique_id=1041806489]
+position = Vector2(-125, -72)
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="FurnitureCollisions/WorkstationBlocker" unique_id=390303391]
-shape = SubResource("RectangleShape2D_workstation")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FurnitureCollisions/NetworkStationBlocker" unique_id=1155969767]
+shape = SubResource("RectangleShape2D_network_station")
+
+[node name="ServicesStationBlocker" type="StaticBody2D" parent="FurnitureCollisions" unique_id=845933829]
+position = Vector2(45, -72)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FurnitureCollisions/ServicesStationBlocker" unique_id=2126774139]
+shape = SubResource("RectangleShape2D_services_station")
+
+[node name="TerminalStationBlocker" type="StaticBody2D" parent="FurnitureCollisions" unique_id=434630337]
+position = Vector2(240, -72)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FurnitureCollisions/TerminalStationBlocker" unique_id=959803323]
+shape = SubResource("RectangleShape2D_terminal_station")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1978809357]
 zoom = Vector2(1.25, 1.25)
