@@ -38,11 +38,19 @@ func _initialize() -> void:
 	await process_frame
 	var console: Node = ship.get_node("UI/TechnicalInterface")
 	var mission: Node = root.get_node("MissionManager")
+	var network_state: Node = root.get_node("NetworkState")
 	var player: CharacterBody2D = ship.get_node("Player") as CharacterBody2D
 	_check(console.get("terminal_font") is SystemFont, "Terminal keeps its monospace system font")
 	_check((console.get("command_input") as LineEdit).get_theme_font("font") == console.get("terminal_font"), "Terminal command input does not inherit the Kenney UI font")
 	_check(ship.find_child("MissionObjective", true, false) is PanelContainer, "Ship HUD displays the guided mission objective")
 	_check(ship.find_child("InteractKeyIcon", true, false) is TextureRect, "Interaction prompt uses a keyboard key sprite")
+	var radio_topology_state: Label = console.find_child("TopologyRadio", true, false).find_child("State", true, false) as Label
+	var gateway_topology_state: Label = console.find_child("TopologyGateway", true, false).find_child("State", true, false) as Label
+	_check(radio_topology_state.text == network_state.call("get_radio_state"), "Network topology shows the current radio state")
+	_check(gateway_topology_state.text == "SEM ROTA", "Network topology labels the unreachable gateway")
+	network_state.call("set_frequency", 0)
+	_check(radio_topology_state.text == "OPERACIONAL", "Network topology updates after a radio configuration changes")
+	network_state.call("reset_mission")
 	_check(mission.get("objective_id") == &"terminal", "New run begins by directing the player to the terminal")
 	ship.set("nearby_screen_id", &"terminal")
 	ship.call("_try_open_nearby_equipment")

@@ -6,6 +6,16 @@ Em `Lost in Transmission`, o jogador assume o papel de um engenheiro de comunica
 
 > Projeto em desenvolvimento: MVP acadêmico com uma missão jogável.
 
+## Downloads
+
+As versões executáveis são distribuídas pela página de [Releases](https://github.com/leorohrba/Lost-in-Transmission/releases). Os links abaixo fazem download direto da versão mais recente publicada:
+
+- [Linux x86_64](https://github.com/leorohrba/Lost-in-Transmission/releases/latest/download/LostInTransmission-Linux-x86_64.x86_64)
+- [Windows x86_64](https://github.com/leorohrba/Lost-in-Transmission/releases/latest/download/LostInTransmission-Windows-x86_64.exe)
+- [macOS universal (Intel e Apple Silicon)](https://github.com/leorohrba/Lost-in-Transmission/releases/latest/download/LostInTransmission-macOS-universal.zip)
+
+Os links ficam disponíveis depois que os arquivos correspondentes forem anexados a uma Release do GitHub. Para macOS, compacte a pasta `.app` em um arquivo `.zip` antes de anexá-la. Consulte as notas da Release para requisitos e instruções específicas de cada sistema.
+
 ## Visão geral
 
 A estação perdeu a comunicação segura com o servidor terrestre. Para restaurá-la, o jogador precisa:
@@ -126,15 +136,16 @@ Também é possível executar pelo terminal usando o binário incluído no aplic
 
 ## Executar os testes
 
-O projeto possui um teste headless para validar a progressão completa da missão. Na raiz do projeto, execute:
+Os testes podem ser executados individualmente em modo headless, a partir da raiz do projeto:
 
 ```bash
+godot --headless --path . --script tests/test_ui_flow.gd
 godot --headless --path . --script tests/test_mission.gd
+godot --headless --path . --script tests/test_player.gd
+godot --headless --path . --script tests/test_ship_interior.gd
 ```
 
-No Windows, use `godot.exe` no lugar de `godot` quando necessário.
-
-A saída esperada é:
+No Windows, use `godot.exe` no lugar de `godot` quando necessário. Os testes devem terminar sem erros; o teste da missão também imprime:
 
 ```text
 Mission progression passed
@@ -142,7 +153,7 @@ Mission progression passed
 
 ## Exportar uma versão jogável
 
-Para gerar uma versão distribuível:
+Há exports para Linux x86_64, Windows x86_64 e macOS universal. Para gerar versões atualizadas:
 
 1. Abra o projeto no Godot.
 2. Acesse **Project > Export**.
@@ -151,7 +162,11 @@ Para gerar uma versão distribuível:
 5. Escolha um nome e uma pasta de saída.
 6. Clique em **Export Project**.
 
-A versão exportada deve ser executada no mesmo sistema operacional para o qual foi criada. Para distribuir no GitHub, recomenda-se publicar os arquivos exportados em uma aba de **Releases**, mantendo o código-fonte neste repositório.
+A versão exportada deve ser executada no sistema operacional correspondente. Publique os artefatos em uma [GitHub Release](https://github.com/leorohrba/Lost-in-Transmission/releases), mantendo os executáveis fora do histórico do código-fonte. Use estes nomes para que os links da seção Downloads funcionem:
+
+- `LostInTransmission-Linux-x86_64.x86_64`
+- `LostInTransmission-Windows-x86_64.exe`
+- `LostInTransmission-macOS-universal.zip` (arquivo ZIP contendo `LostInTransmission-macOS-universal.app`)
 
 ### Observações sobre exportação
 
@@ -159,25 +174,39 @@ A versão exportada deve ser executada no mesmo sistema operacional para o qual 
 - No Linux, torne o arquivo executável caso necessário:
 
   ```bash
-  chmod +x "Lost in Transmission.x86_64"
+   chmod +x "LostInTransmission-Linux-x86_64.x86_64"
   ```
 
-- No Windows, distribua o executável junto com os arquivos e pastas gerados pelo Godot.
-- Não há uma build pronta incluída neste repositório; ela deve ser gerada pelo menu de exportação do Godot ou por uma pipeline de CI.
+- Os exports atuais de Linux e Windows estão configurados para embutir o arquivo `.pck` no executável.
+- No macOS, compacte a pasta `.app` antes de anexá-la à Release. A build não tem assinatura Developer ID nem notarização, então o macOS pode exibir um aviso ao abri-la.
+- Para organização local, mantenha exports em `dist/` em vez de soltos na raiz; essa pasta já está excluída pelo `.gitignore`.
 
 ## Estrutura do projeto
 
 ```text
 .
-├── GDD.md
+├── GDD_v0.1.md
+├── GDD_v0.2.md
 ├── project.godot
 ├── scenes/
-│   └── main.tscn
+│   ├── main_menu.tscn
+│   ├── main.tscn
+│   ├── pause_menu.tscn
+│   ├── player.tscn
+│   ├── ship_interior.tscn
+│   └── interactables/
 ├── scripts/
 │   ├── main.gd
-│   └── network_state.gd
+│   ├── main_menu.gd
+│   ├── mission_manager.gd
+│   ├── network_state.gd
+│   ├── player.gd
+│   └── ship_interior.gd
 └── tests/
-    └── test_mission.gd
+   ├── test_mission.gd
+   ├── test_player.gd
+   ├── test_ship_interior.gd
+   └── test_ui_flow.gd
 ```
 
 ## Arquitetura

@@ -23,6 +23,8 @@ func _run_tests() -> void:
 
 	var player: CharacterBody2D = interior.get_node("Player") as CharacterBody2D
 	var camera: Camera2D = interior.get_node("Camera2D") as Camera2D
+	var viewport_size: Vector2 = root.get_visible_rect().size
+	var expected_camera_zoom: float = minf(viewport_size.x / 816.0, viewport_size.y / 432.0) * 0.94
 	var technical_console: Node = interior.get_node("UI/TechnicalInterface")
 	var network_state: Node = root.get_node("NetworkState")
 	var network_status_before: String = network_state.call("get_status_text")
@@ -38,7 +40,7 @@ func _run_tests() -> void:
 	var decorations_layer: TileMapLayer = interior.get_node("Decorations") as TileMapLayer
 	_check(player != null, "Player instance exists")
 	_check(camera.enabled, "Fixed camera is enabled")
-	_check(camera.zoom == Vector2(1.25, 1.25), "Camera frames the 24 px room")
+	_check(is_equal_approx(camera.zoom.x, expected_camera_zoom) and is_equal_approx(camera.zoom.y, expected_camera_zoom), "Camera fits the 24 px room to the available viewport")
 	_check(tileset.tile_size == Vector2i(24, 24), "TileSet uses the source sheets' 24 px base cell")
 	_check(atlas.get_atlas_grid_size() == Vector2i(32, 24), "A2 atlas covers the 768 x 576 source")
 	_check(a3_atlas.get_atlas_grid_size() == Vector2i(16, 8), "A3 atlas covers the 768 x 384 source with 48 px cells")

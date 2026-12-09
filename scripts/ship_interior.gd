@@ -4,6 +4,8 @@ const PAUSE_MENU_SCENE: PackedScene = preload("res://scenes/pause_menu.tscn")
 const MAIN_MENU_SCENE: String = "res://scenes/main_menu.tscn"
 const SHIP_SCENE: String = "res://scenes/ship_interior.tscn"
 const INTERACT_KEY_TEXTURE: Texture2D = preload("res://assets/ui/kenney_input-prompts-pixel/Tiles/tile_0087.png")
+const ROOM_SIZE: Vector2 = Vector2(816.0, 432.0)
+const CAMERA_FILL_RATIO: float = 0.94
 
 @onready var player: CharacterBody2D = $Player
 @onready var technical_console: Node = $UI/TechnicalInterface
@@ -17,6 +19,8 @@ var pause_menu: Control
 
 func _ready() -> void:
 	player.add_to_group("player")
+	get_viewport().size_changed.connect(_fit_camera_to_room)
+	_fit_camera_to_room()
 	technical_console.hide()
 	technical_console.connect(&"close_requested", _on_console_closed)
 	_build_objective_hud()
@@ -26,6 +30,11 @@ func _ready() -> void:
 	for interactable: Node in $Interactables.get_children():
 		interactable.connect(&"player_entered", _on_equipment_entered)
 		interactable.connect(&"player_exited", _on_equipment_exited)
+
+func _fit_camera_to_room() -> void:
+	var viewport_size: Vector2 = get_viewport_rect().size
+	var fit_zoom: float = minf(viewport_size.x / ROOM_SIZE.x, viewport_size.y / ROOM_SIZE.y) * CAMERA_FILL_RATIO
+	$Camera2D.zoom = Vector2.ONE * fit_zoom
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel") and not event.is_echo():
@@ -67,8 +76,12 @@ func _on_console_closed() -> void:
 func _build_objective_hud() -> void:
 	var panel: PanelContainer = PanelContainer.new()
 	panel.name = "MissionObjective"
-	panel.position = Vector2(24, 20)
-	panel.custom_minimum_size = Vector2(430, 148)
+	panel.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+	panel.offset_left = 24.0
+	panel.offset_top = -176.0
+	panel.offset_right = 354.0
+	panel.offset_bottom = -20.0
+	panel.custom_minimum_size = Vector2(330, 156)
 	var panel_style: StyleBoxFlat = StyleBoxFlat.new()
 	panel_style.bg_color = Color("#151f29")
 	panel_style.border_color = Color("#ffc900")

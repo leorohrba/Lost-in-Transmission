@@ -40,6 +40,7 @@ var tutorial_hint_button: Button
 var tutorial_toggle_button: Button
 var incident_status_label: Label
 var mission_time_label: Label
+var topology_status_labels: Dictionary = {}
 var tutorial_hidden: bool = true
 var tutorial_hint_level: int = 0
 var previous_tutorial_stage: int = -1
@@ -160,8 +161,18 @@ func _build_interface() -> void:
 	monitor_status_label = _label("", 14, TEXT_COLOR)
 	monitor_status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	monitor_box.add_child(monitor_status_label)
-	monitor_box.add_child(_label("\nTOPOLOGIA", 12, MUTED_COLOR))
-	monitor_box.add_child(_label("ESTAÇÃO ORBITAL\n      |\nTRANSCEPTOR DE RÁDIO\n      |\nGATEWAY TERRESTRE\n      |\nSERVIDOR DE CONTROLE TERRESTRE", 15, TEXT_COLOR))
+	monitor_box.add_child(_label("TOPOLOGIA DO ENLACE", 12, MUTED_COLOR))
+	var topology: VBoxContainer = VBoxContainer.new()
+	topology.name = "NetworkTopology"
+	topology.add_theme_constant_override("separation", 0)
+	monitor_box.add_child(topology)
+	topology_status_labels[&"station"] = _add_topology_node(topology, "Station", "ESTAÇÃO ORBITAL")
+	_add_topology_connector(topology)
+	topology_status_labels[&"radio"] = _add_topology_node(topology, "Radio", "TRANSCEPTOR DE RÁDIO")
+	_add_topology_connector(topology)
+	topology_status_labels[&"gateway"] = _add_topology_node(topology, "Gateway", "GATEWAY TERRESTRE")
+	_add_topology_connector(topology)
+	topology_status_labels[&"server"] = _add_topology_node(topology, "Server", "SERVIDOR TERRESTRE")
 	monitor_box.add_spacer(false)
 	incident_status_label = _label("", 12, MUTED_COLOR)
 	incident_status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -374,6 +385,60 @@ func _panel() -> PanelContainer:
 	panel.add_theme_stylebox_override("panel", style)
 	return panel
 
+func _add_topology_node(parent: VBoxContainer, node_name: String, title: String) -> Dictionary:
+	var node_panel: PanelContainer = PanelContainer.new()
+	node_panel.name = "Topology%s" % node_name
+	var panel_style: StyleBoxFlat = StyleBoxFlat.new()
+	panel_style.bg_color = Color("#f0f1f5")
+	panel_style.border_color = PANEL_BORDER
+	panel_style.set_border_width_all(1)
+	panel_style.set_corner_radius_all(2)
+	panel_style.content_margin_left = 7
+	panel_style.content_margin_top = 5
+	panel_style.content_margin_right = 7
+	panel_style.content_margin_bottom = 5
+	node_panel.add_theme_stylebox_override("panel", panel_style)
+	parent.add_child(node_panel)
+
+	var row: HBoxContainer = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	node_panel.add_child(row)
+	var marker: ColorRect = ColorRect.new()
+	marker.custom_minimum_size = Vector2(8, 8)
+	marker.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(marker)
+	var labels: VBoxContainer = VBoxContainer.new()
+	labels.add_theme_constant_override("separation", 1)
+	labels.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(labels)
+	var title_label: Label = _label(title, 12, TEXT_COLOR)
+	labels.add_child(title_label)
+	var state_label: Label = _label("PENDENTE", 11, MUTED_COLOR)
+	state_label.name = "State"
+	state_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	labels.add_child(state_label)
+	return {"label": state_label, "marker": marker}
+
+func _add_topology_connector(parent: VBoxContainer) -> void:
+	var connector: CenterContainer = CenterContainer.new()
+	connector.custom_minimum_size.y = 8
+	connector.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	parent.add_child(connector)
+	var line: ColorRect = ColorRect.new()
+	line.custom_minimum_size = Vector2(2, 8)
+	line.color = PANEL_BORDER
+	connector.add_child(line)
+
+func _set_topology_state(device: StringName, text: String, color: Color) -> void:
+	var state: Dictionary = topology_status_labels.get(device, {})
+	var state_label: Label = state.get("label") as Label
+	var marker: ColorRect = state.get("marker") as ColorRect
+	if not is_instance_valid(state_label) or not is_instance_valid(marker):
+		return
+	state_label.text = text
+	state_label.add_theme_color_override("font_color", color)
+	marker.color = color
+
 func _section_box(parent: Container, heading: String) -> VBoxContainer:
 	var box: VBoxContainer = VBoxContainer.new()
 	box.add_theme_constant_override("separation", 10)
@@ -546,7 +611,19 @@ func _append_terminal(text: String) -> void:
 func _refresh_interface() -> void:
 	if not is_instance_valid(monitor_status_label):
 		return
-	monitor_status_label.text = NetworkState.get_status_text()
+	monitor_status_label.text = "RÁDIO: %s\nSNR %+.1f dB   BER %s" % [
+		NetworkState.get_radio_state(),
+		NetworkState.get_snr(),
+		NetworkState.get_ber(),
+	]
+	var radio_color: Color = ACCENT_COLOR if NetworkState.is_radio_operational() else WARNING_COLOR
+	var network_color: Color = ACCENT_COLOR if NetworkState.is_network_operational() else ERROR_COLOR
+	var service_state: String = NetworkState.get_service_state()
+	var service_color: Color = ACCENT_COLOR if NetworkState.is_mission_complete() else (WARNING_COLOR if NetworkState.is_network_operational() else ERROR_COLOR)
+	_set_topology_state(&"station", "OPERACIONAL", ACCENT_COLOR)
+	_set_topology_state(&"radio", NetworkState.get_radio_state(), radio_color)
+	_set_topology_state(&"gateway", "ALCANÇÁVEL" if NetworkState.is_network_operational() else "SEM ROTA", network_color)
+	_set_topology_state(&"server", service_state, service_color)
 	equipment_label.text = NetworkState.get_equipment_text()
 	radio_metrics_label.text = "SNR  %+.1f dB     BER  %s" % [NetworkState.get_snr(), NetworkState.get_ber()]
 	if is_instance_valid(service_status_label):
