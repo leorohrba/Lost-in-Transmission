@@ -8,13 +8,15 @@ Em `Lost in Transmission`, o jogador assume o papel de um engenheiro de comunica
 
 ## Downloads
 
-As versões executáveis são distribuídas pela página de [Releases](https://github.com/leorohrba/Lost-in-Transmission/releases). Os links abaixo fazem download direto da versão mais recente publicada:
+As versões executáveis estão disponíveis para Linux, Windows e macOS. Escolha a versão correspondente ao seu sistema operacional:
 
-- [Linux x86_64](https://github.com/leorohrba/Lost-in-Transmission/releases/latest/download/LostInTransmission-Linux-x86_64.x86_64)
-- [Windows x86_64](https://github.com/leorohrba/Lost-in-Transmission/releases/latest/download/LostInTransmission-Windows-x86_64.exe)
-- [macOS universal (Intel e Apple Silicon)](https://github.com/leorohrba/Lost-in-Transmission/releases/latest/download/LostInTransmission-macOS-universal.zip)
+- **[Linux x86_64](https://github.com/leorohrba/Lost-in-Transmission/releases/download/game/LostInTransmission-Linux-x86_64.x86_64)**
+- **[Windows x86_64](https://github.com/leorohrba/Lost-in-Transmission/releases/download/game/LostInTransmission-Windows-x86_64.exe)**
+- **[macOS universal](https://github.com/leorohrba/Lost-in-Transmission/releases/download/game/LostInTransmission-macOS-universal.app.zip)**
 
-Os links ficam disponíveis depois que os arquivos correspondentes forem anexados a uma Release do GitHub. Para macOS, compacte a pasta `.app` em um arquivo `.zip` antes de anexá-la. Consulte as notas da Release para requisitos e instruções específicas de cada sistema.
+Você também pode acessar todas as versões e atualizações na página de [Releases do GitHub](https://github.com/leorohrba/Lost-in-Transmission/releases).
+
+**Observação:** A versão para macOS não possui assinatura Developer ID nem notarização, portanto o sistema pode exibir um aviso de segurança ao tentar abri-la.
 
 ## Visão geral
 
@@ -74,7 +76,7 @@ O projeto usa o renderer `gl_compatibility` e uma janela de referência de 1280 
 
    ```powershell
    git clone https://github.com/leorohrba/Lost-in-Transmission
-   cd "Lost in Transmission"
+   cd "Lost-in-Transmission"
    ```
 
 4. Abra o arquivo `project.godot` no Godot ou importe a pasta do projeto pelo Project Manager.
@@ -96,11 +98,12 @@ godot.exe --path .
    ```
 
    Em outras distribuições, use o gerenciador de pacotes correspondente.
+
 3. Clone o repositório:
 
    ```bash
    git clone https://github.com/leorohrba/Lost-in-Transmission
-   cd "Lost in Transmission"
+   cd "Lost-in-Transmission"
    ```
 
 4. Abra `project.godot` no Godot ou importe a pasta pelo Project Manager.
@@ -122,7 +125,7 @@ Se o executável tiver outro nome na sua instalação, use o caminho corresponde
 
    ```bash
    git clone https://github.com/leorohrba/Lost-in-Transmission
-   cd "Lost in Transmission"
+   cd "Lost-in-Transmission"
    ```
 
 4. Abra o Godot, importe a pasta do projeto e abra `project.godot`.
@@ -150,36 +153,6 @@ No Windows, use `godot.exe` no lugar de `godot` quando necessário. Os testes de
 ```text
 Mission progression passed
 ```
-
-## Exportar uma versão jogável
-
-Há exports para Linux x86_64, Windows x86_64 e macOS universal. Para gerar versões atualizadas:
-
-1. Abra o projeto no Godot.
-2. Acesse **Project > Export**.
-3. Clique em **Add...** e escolha o alvo desejado: Windows, Linux ou macOS.
-4. Se o Godot solicitar, instale os **Export Templates** da mesma versão do editor.
-5. Escolha um nome e uma pasta de saída.
-6. Clique em **Export Project**.
-
-A versão exportada deve ser executada no sistema operacional correspondente. Publique os artefatos em uma [GitHub Release](https://github.com/leorohrba/Lost-in-Transmission/releases), mantendo os executáveis fora do histórico do código-fonte. Use estes nomes para que os links da seção Downloads funcionem:
-
-- `LostInTransmission-Linux-x86_64.x86_64`
-- `LostInTransmission-Windows-x86_64.exe`
-- `LostInTransmission-macOS-universal.zip` (arquivo ZIP contendo `LostInTransmission-macOS-universal.app`)
-
-### Observações sobre exportação
-
-- A exportação para macOS pode exigir assinatura e configuração adicional para distribuição fora da App Store.
-- No Linux, torne o arquivo executável caso necessário:
-
-  ```bash
-   chmod +x "LostInTransmission-Linux-x86_64.x86_64"
-  ```
-
-- Os exports atuais de Linux e Windows estão configurados para embutir o arquivo `.pck` no executável.
-- No macOS, compacte a pasta `.app` antes de anexá-la à Release. A build não tem assinatura Developer ID nem notarização, então o macOS pode exibir um aviso ao abri-la.
-- Para organização local, mantenha exports em `dist/` em vez de soltos na raiz; essa pasta já está excluída pelo `.gitignore`.
 
 ## Estrutura do projeto
 
